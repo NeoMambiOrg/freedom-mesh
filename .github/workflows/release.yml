@@ -1,0 +1,86 @@
+name: Release
+
+# Push a tag such as v0.1.0 to build, test, publish the Maven artifacts to the
+# gh-pages branch (served at https://neomambiorg.github.io/freedom-mesh/maven)
+# and create a GitHub Release with the matching CHANGELOG section.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest   # needed to build the iOS klibs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check version matches tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PROP=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          if [ "$VERSION" != "$PROP" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match VERSION_NAME=$PROP" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build and test
+        run: ./gradlew :mesh:allTests --stacktrace
+
+      - name: Publish to local Maven repository
+        run: ./gradlew :mesh:publishAllPublicationsToPagesRepository --stacktrace
+
+      - name: Commit artifacts to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch origin gh-pages
+            git worktree add ../pages origin/gh-pages
+            git -C ../pages checkout -B gh-pages
+          else
+            git worktree add --detach ../pages
+            git -C ../pages checkout --orphan gh-pages
+            git -C ../pages rm -rf --quiet . || true
+            touch ../pages/.nojekyll
+            printf '<!doctype html><meta charset="utf-8"><title>Freedom Mesh Maven repository</title><p>Maven repository: <code>https://neomambiorg.github.io/freedom-mesh/maven</code>. See <a href="https://github.com/NeoMambiOrg/freedom-mesh">the project</a>.</p>\n' > ../pages/index.html
+          fi
+          mkdir -p ../pages/maven
+          # Accumulate versions: copy this release on top of what is already published.
+          rsync -a mesh/build/pages-maven/ ../pages/maven/
+          git -C ../pages add -A
+          git -C ../pages commit -m "Publish com.neomambi.freedom:mesh $VERSION"
+          git -C ../pages push origin gh-pages
+
+      - name: Extract release notes
+        run: |
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { on=1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "See CHANGELOG.md." > release-notes.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Freedom Mesh $VERSION" \
+            --notes-file release-notes.md \
+            --verify-tag

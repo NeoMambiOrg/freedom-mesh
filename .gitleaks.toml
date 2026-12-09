@@ -1,0 +1,11 @@
+# gitleaks configuration: default rules plus an allowlist for public test vectors.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Published RFC 8032 Ed25519 test vectors (TEST 1 and TEST 2), not secrets"
+regexes = [
+  '''9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60''',
+  '''4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb''',
+]
+paths = ['''mesh/src/commonTest/''']
