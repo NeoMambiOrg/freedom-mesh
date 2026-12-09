@@ -1,0 +1,200 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../mesh/0.1.0/mesh-0.1.0.module",
+    "group": "com.neomambi.freedom",
+    "module": "mesh",
+    "version": "0.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.8.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.6.1"
+          }
+        },
+        {
+          "group": "com.russhwolf",
+          "module": "multiplatform-settings",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "dev.whyoleg.cryptography",
+          "module": "cryptography-provider-apple",
+          "version": {
+            "requires": "0.6.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-websockets",
+          "version": {
+            "requires": "3.6.1"
+          }
+        },
+        {
+          "group": "dev.whyoleg.cryptography",
+          "module": "cryptography-core",
+          "version": {
+            "requires": "0.6.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mesh-iosArm64Main-0.1.0.klib",
+          "url": "mesh-iosarm64-0.1.0.klib",
+          "size": 515931,
+          "sha512": "d4a9b251973e190627396beb24d0d29e67b880c58369a25117ab5ce7dad5b7c472414dc710189af758a460c720d3cd9e25a1dce1b2f04bfa75f0c824a542985a",
+          "sha256": "e0075ae217f49fca5a2a030c13caee6e98cb5ef57d4635f47687973960a22762",
+          "sha1": "9cf29bdde81713ea9c9773af116012841daacf5b",
+          "md5": "78560816427c1e8b76f8bbbc5f33a78e"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "mesh-iosarm64-0.1.0-sources.jar",
+          "url": "mesh-iosarm64-0.1.0-sources.jar",
+          "size": 138555,
+          "sha512": "4958adf6ce654b893c5670ab8caaf8d985af1defc55c62fa4fde237bd162b549728e0ee89ef49631865a7ee5ba9bcf26164baa48ae43254b4368c77449fed0be",
+          "sha256": "fae2aaff70b8b6a6b405d4193532a509a7d0c392231495d42ea66ca18956c6a3",
+          "sha1": "e70429184f9f0cfc122873ec0f69edc2381c0101",
+          "md5": "424ebe7623c752c83977d3b38b4bfc9e"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.8.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.6.1"
+          }
+        },
+        {
+          "group": "com.russhwolf",
+          "module": "multiplatform-settings",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        },
+        {
+          "group": "dev.whyoleg.cryptography",
+          "module": "cryptography-provider-apple",
+          "version": {
+            "requires": "0.6.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-websockets",
+          "version": {
+            "requires": "3.6.1"
+          }
+        },
+        {
+          "group": "dev.whyoleg.cryptography",
+          "module": "cryptography-core",
+          "version": {
+            "requires": "0.6.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mesh-iosarm64-0.1.0-metadata.jar",
+          "url": "mesh-iosarm64-0.1.0-metadata.jar",
+          "size": 15144,
+          "sha512": "3a225d5f3d0f4054a63af0f78f0b8e2a62636dcc6d85ac552f6466b3a689eff46ae2c7d0d26d03d0033aaf87dfac7090cbf21c65d48ca5ed938670810b67db23",
+          "sha256": "8748f6bc31d36711e299a4636143a92706d3518d353b26360e2387ba3e9fb982",
+          "sha1": "168b472977e28067c7d9be38a415fb0fcdac81bb",
+          "md5": "026343336bc63c5fc68ffb5877620129"
+        }
+      ]
+    }
+  ]
+}
